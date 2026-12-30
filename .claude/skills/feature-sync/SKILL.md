@@ -16,7 +16,7 @@ The README's "Feature sync" section records the postvak-app/postvak commit the l
    - For unclear changes, read the docs they touch (`docs/src/*.md`, especially `rules.md`, `mcp.md`, `cli.md`, `install.md`).
    - Note the head SHA of `main` now, so commits landing during the sync don't get skipped: `gh api repos/postvak-app/postvak/commits/main --jq .sha`.
 3. **Keep only what a visitor would notice.** New or removed features, rule keys and actions, install methods, platforms, MCP scopes and tools, renamed CLI commands. Skip refactors, CI, dependency bumps and internal fixes.
-4. **Check the page against them.** For each change, look for what `index.html` says about that area: the hero copy and example rule, the install tabs, the "why" cards, the sorting animation's rule chips (they use real rule keys, so check them against `docs/src/rules.schema.json`), the MCP section, the four-surfaces grid, and every `/docs/...#anchor` link.
+4. **Check the page against them.** For each change, look for what `index.html` says about that area: the hero copy and example rule, the install tabs, the "why" cards, the rules in the sorting animation's script (`MAIL`; they use real rule keys, so check them against `docs/src/rules.schema.json`), the MCP section, the four-surfaces grid, and every `/docs/...#anchor` link.
    - `rule-examples.html` is all rules. Check each recipe's keys, actions and the behaviour its text and "Needs" line describe (lists, `authenticated` and `trusted_authserv_ids`, `after`, body downloads, tags) against `docs/src/rules.md`. Then check every code block against the schema at the head SHA:
      ```sh
      gh api "repos/postvak-app/postvak/contents/docs/src/rules.schema.json?ref=<head>" --jq .content | base64 -d > /tmp/rules.schema.json
@@ -24,10 +24,14 @@ The README's "Feature sync" section records the postvak-app/postvak commit the l
      uvx --from check-jsonschema check-jsonschema --schemafile /tmp/rules.schema.json /tmp/rule-examples.toml
      ```
      A new rule key or action that combines with others is a candidate for a new recipe; propose it in the report.
-5. **Check the screenshots.** `assets/gui_inbox_light.png`, `gui_inbox_dark.png` and `gui_rules.png` are copies of the app's `tests/snapshots/<name>.png`. Compare each blob SHA from `gh api "repos/postvak-app/postvak/contents/tests/snapshots/<name>.png?ref=<head>" --jq .sha` with `git hash-object assets/<name>.png`. For each that differs, download the new PNG (`--jq .download_url`), look at it, re-encode the AVIF beside it, and update the image's `alt` text if what it shows changed:
+5. **Check the screenshots.** `assets/gui_inbox_light.png`, `gui_inbox_dark.png`, `gui_rules_hits_and_proposal.png` and `gui_rules_hits_and_proposal_dark.png` are the app's snapshots rendered at 2x, so they stay sharp on Retina screens. The app's own files are 1x and it has no dark rules view, so compare the app with itself: for each of the first three names, the blob SHA from `gh api "repos/postvak-app/postvak/contents/tests/snapshots/<name>.png?ref=<ref>" --jq .sha` at the baseline and at the head. If one differs, render all four again in a scratch clone of the app at the head, never in the user's checkout:
    ```sh
-   ffmpeg -y -i gui_x.png -frames:v 1 -vf scale=out_color_matrix=bt709:out_range=pc -c:v libaom-av1 -still-picture 1 -cpu-used 4 -crf 30 \
-     -pix_fmt yuv444p -color_range pc -colorspace bt709 -color_primaries bt709 -color_trc iec61966-2-1 gui_x.avif
+   python3 <site>/.claude/skills/feature-sync/snapshots_2x.py
+   TZ=UTC UPDATE_SNAPSHOTS=1 cargo test -p postvak-gui -- snapshots::inbox_light snapshots::inbox_dark snapshots::rules_hits
+   ```
+   Copy the four PNGs from `tests/snapshots/`, look at them, and re-encode the AVIF beside each. `style.css` crops them (`.shot`), so check the crops when a layout changes, and update the `alt` text if what an image shows changed:
+   ```sh
+   avifenc -q 62 -s 4 -y 444 -r full --cicp 1/13/1 gui_x.png gui_x.avif
    ```
    Decode one AVIF back to PNG and look at it: text must stay sharp. `social-preview.png` is drawn by hand; leave it unless the rule it shows stopped being valid.
 6. **Report before editing.** List each change as: app change → what the page says now → proposed edit, or "no change needed". Include any screenshots that differ. Flag claims the app no longer supports. Let the user pick what to apply.
