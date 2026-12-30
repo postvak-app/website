@@ -26,7 +26,7 @@ The README's "Feature sync" section records the postvak-app/postvak commit the l
      A new rule key or action that combines with others is a candidate for a new recipe; propose it in the report.
 5. **Check the screenshots.** `assets/gui_inbox_light.png`, `gui_inbox_dark.png` and `gui_rules.png` are copies of the app's `tests/snapshots/<name>.png`. Compare each blob SHA from `gh api "repos/postvak-app/postvak/contents/tests/snapshots/<name>.png?ref=<head>" --jq .sha` with `git hash-object assets/<name>.png`. For each that differs, download the new PNG (`--jq .download_url`), look at it, re-encode the AVIF beside it, and update the image's `alt` text if what it shows changed:
    ```sh
-   ffmpeg -y -i gui_x.png -frames:v 1 -c:v libaom-av1 -still-picture 1 -cpu-used 4 -crf 30 \
+   ffmpeg -y -i gui_x.png -frames:v 1 -vf scale=out_color_matrix=bt709:out_range=pc -c:v libaom-av1 -still-picture 1 -cpu-used 4 -crf 30 \
      -pix_fmt yuv444p -color_range pc -colorspace bt709 -color_primaries bt709 -color_trc iec61966-2-1 gui_x.avif
    ```
    Decode one AVIF back to PNG and look at it: text must stay sharp. `social-preview.png` is drawn by hand; leave it unless the rule it shows stopped being valid.
