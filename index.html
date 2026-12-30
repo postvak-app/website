@@ -89,11 +89,11 @@
     </div>
 
     <figure class="hero-visual">
-      <picture>
+      <picture class="shot">
         <source srcset="assets/gui_inbox_dark.avif" media="(prefers-color-scheme: dark)" type="image/avif">
         <source srcset="assets/gui_inbox_dark.png" media="(prefers-color-scheme: dark)">
         <source srcset="assets/gui_inbox_light.avif" type="image/avif">
-        <img src="assets/gui_inbox_light.png" alt="The Postvak mail window: folders on the left, the inbox in the middle, an open message on the right" width="1280" height="800" fetchpriority="high">
+        <img src="assets/gui_inbox_light.png" alt="The Postvak mail window: the inbox, with an open message beside it" width="1280" height="800" fetchpriority="high">
       </picture>
       <div class="window">
         <div class="window-bar"><span></span><span></span><span></span><b>rules.toml</b></div>
@@ -113,31 +113,45 @@
 <section class="why wrap">
   <h2>Rules, not an AI that sorts your mail.</h2>
   <p class="section-lede">Many AI mail clients hand every message to a model and let it decide. Postvak sorts with rules you can read, and lets AI help you write them.</p>
-  <figure class="sorter">
-    <div class="sorter-row" style="--i: 0"><code class="rule">match.header.List-Id = { contains = "shop" }</code><span class="bin"><code>move, read</code>Newsletters</span></div>
-    <div class="sorter-row" style="--i: 1"><code class="rule">match.subject = { contains = "invoice" }</code><span class="bin"><code>archive</code>Archive</span></div>
-    <div class="sorter-row" style="--i: 2"><code class="rule wait">match.subject = { regex = "sign.?in" }<br>match.older_than = "1h"</code><span class="bin"><code>delete</code>Trash</span></div>
-    <div class="sorter-row" style="--i: 3"><code class="rule none">no rule matches</code><span class="bin"><code>untouched</code>Inbox</span></div>
-    <div class="mail" style="--i: 0">deals@shop.example</div>
-    <div class="mail" style="--i: 1">Invoice #2041</div>
-    <div class="mail wait" style="--i: 2">Your sign-in code</div>
-    <div class="mail" style="--i: 3">Lunch on Friday?</div>
-    <figcaption>A rule matches on any header, the sender or the subject, then acts. No match, the message stays in the inbox.</figcaption>
+  <figure class="post">
+    <div class="post-stage" aria-hidden="true">
+      <svg class="wires"></svg>
+      <div class="post-mid">
+        <div class="loft"><svg class="ring" viewBox="0 0 120 120"><rect x="3" y="3" width="114" height="114" rx="29" pathLength="100"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="ont" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6abf"/><stop offset=".55" stop-color="#4a4a94"/><stop offset="1" stop-color="#2a2a62"/></linearGradient><radialGradient id="ong" cx=".5" cy=".62" r=".5"><stop offset="0" stop-color="#8f9bff" stop-opacity=".2"/><stop offset="1" stop-color="#8f9bff" stop-opacity="0"/></radialGradient><linearGradient id="onr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".25" stop-color="#fff" stop-opacity=".06"/><stop offset=".8" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><linearGradient id="one" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient><filter id="ons" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="2.6"/></filter><linearGradient id="onf0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05061a"/><stop offset=".58" stop-color="#090a26"/><stop offset="1" stop-color="#12133c"/></linearGradient><clipPath id="onc0"><path d="M15 95V56.0A45.0 45.0 0 0 1 105 56.0V95Z"/></clipPath><linearGradient id="onf1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd58a"/><stop offset=".58" stop-color="#ffb84f"/><stop offset="1" stop-color="#ff9f45"/></linearGradient><clipPath id="onc1"><path d="M80 39.500C91 39 102 43 106.500 50C107 53 104.500 53 102 52C95 52 88 53 81 52.500Z"/></clipPath><linearGradient id="onf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e8fb"/><stop offset=".58" stop-color="#b9c4ec"/><stop offset="1" stop-color="#93a0d8"/></linearGradient><clipPath id="onc2"><path d="M22 100C30 84 33 68 33 48A25 25 0 0 1 83 44C83 62 98 74 100 100Z"/></clipPath><linearGradient id="onf3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#49dcb8"/><stop offset=".58" stop-color="#17a68c"/><stop offset="1" stop-color="#6f6fd0"/></linearGradient><clipPath id="onc3"><path d="M33 62C48 74 72 73 86 60C90 68 95 75 97.500 84C78 96 46 97 28 82C31 75 32.500 69 33 62Z"/></clipPath><linearGradient id="onf4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1ff"/><stop offset=".58" stop-color="#cdd5f6"/><stop offset="1" stop-color="#b4bff0"/></linearGradient><clipPath id="onc4"><path d="M15.0 90H105.0A7.5 7.5 0 0 1 112.5 97.5V97.5A7.5 7.5 0 0 1 105.0 105H15.0A7.5 7.5 0 0 1 7.5 97.5V97.5A7.5 7.5 0 0 1 15.0 90Z"/></clipPath></defs><rect width="120" height="120" rx="27" fill="url(#ont)"/><rect width="120" height="120" rx="27" fill="url(#ong)"/><rect x=".6" y=".6" width="118.8" height="118.8" rx="26.4" fill="none" stroke="url(#onr)" stroke-width="1.2"/><g><path d="M15 95V56.0A45.0 45.0 0 0 1 105 56.0V95Z" transform="translate(0 2.5)" fill="#2a2a62" fill-opacity=".55" filter="url(#ons)"/><path d="M15 95V56.0A45.0 45.0 0 0 1 105 56.0V95Z" fill="url(#onf0)" fill-opacity="1"/><path d="M15 95V56.0A45.0 45.0 0 0 1 105 56.0V95Z" fill="none" stroke="url(#one)" stroke-width="2.2" clip-path="url(#onc0)"/></g><g id="bird"><g transform="translate(8 16) scale(0.8)"><path d="M80 39.500C91 39 102 43 106.500 50C107 53 104.500 53 102 52C95 52 88 53 81 52.500Z" transform="translate(0 2.5)" fill="#2a2a62" fill-opacity=".55" filter="url(#ons)"/><path d="M80 39.500C91 39 102 43 106.500 50C107 53 104.500 53 102 52C95 52 88 53 81 52.500Z" fill="url(#onf1)" fill-opacity="1"/><path d="M80 39.500C91 39 102 43 106.500 50C107 53 104.500 53 102 52C95 52 88 53 81 52.500Z" fill="none" stroke="url(#one)" stroke-width="2.2" clip-path="url(#onc1)"/></g><g transform="translate(8 16) scale(0.8)"><path d="M22 100C30 84 33 68 33 48A25 25 0 0 1 83 44C83 62 98 74 100 100Z" transform="translate(0 2.5)" fill="#2a2a62" fill-opacity=".55" filter="url(#ons)"/><path d="M22 100C30 84 33 68 33 48A25 25 0 0 1 83 44C83 62 98 74 100 100Z" fill="url(#onf2)" fill-opacity="1"/><path d="M22 100C30 84 33 68 33 48A25 25 0 0 1 83 44C83 62 98 74 100 100Z" fill="none" stroke="url(#one)" stroke-width="2.2" clip-path="url(#onc2)"/></g><g transform="translate(8 16) scale(0.8)"><path d="M33 62C48 74 72 73 86 60C90 68 95 75 97.500 84C78 96 46 97 28 82C31 75 32.500 69 33 62Z" transform="translate(0 2.5)" fill="#2a2a62" fill-opacity=".55" filter="url(#ons)"/><path d="M33 62C48 74 72 73 86 60C90 68 95 75 97.500 84C78 96 46 97 28 82C31 75 32.500 69 33 62Z" fill="url(#onf3)" fill-opacity="1"/><path d="M33 62C48 74 72 73 86 60C90 68 95 75 97.500 84C78 96 46 97 28 82C31 75 32.500 69 33 62Z" fill="none" stroke="url(#one)" stroke-width="2.2" clip-path="url(#onc3)"/></g><g transform="translate(8 16) scale(0.8)"><circle cx="64" cy="43" r="8" fill="#ffc46b"/><circle cx="64" cy="43" r="5.6" fill="#0b0c24"/><ellipse cx="86" cy="42" rx="4.6" ry="2.7" transform="rotate(12 86 42)" fill="#fffdf9"/><g id="lid"><circle cx="64" cy="43" r="8.6" fill="#c6cff0"/></g></g></g><g><path d="M15.0 90H105.0A7.5 7.5 0 0 1 112.5 97.5V97.5A7.5 7.5 0 0 1 105.0 105H15.0A7.5 7.5 0 0 1 7.5 97.5V97.5A7.5 7.5 0 0 1 15.0 90Z" transform="translate(0 2.5)" fill="#2a2a62" fill-opacity=".55" filter="url(#ons)"/><path d="M15.0 90H105.0A7.5 7.5 0 0 1 112.5 97.5V97.5A7.5 7.5 0 0 1 105.0 105H15.0A7.5 7.5 0 0 1 7.5 97.5V97.5A7.5 7.5 0 0 1 15.0 90Z" fill="url(#onf4)" fill-opacity="1"/><path d="M15.0 90H105.0A7.5 7.5 0 0 1 112.5 97.5V97.5A7.5 7.5 0 0 1 105.0 105H15.0A7.5 7.5 0 0 1 7.5 97.5V97.5A7.5 7.5 0 0 1 15.0 90Z" fill="none" stroke="url(#one)" stroke-width="2.2" clip-path="url(#onc4)"/></g></svg></div>
+        <div class="post-rule"><div>match.header.List-Id = { contains = "shop" }</div><div class="act">actions = { move = "Newsletters", read = true }</div></div>
+      </div>
+      <div class="post-bins">
+        <div class="post-bin">Newsletters<small>move, read</small><b>0</b></div>
+        <div class="post-bin">Archive<small>archive</small><b>0</b></div>
+        <div class="post-bin">Trash<small>delete</small><b>0</b></div>
+        <div class="post-bin">Inbox<small>untouched</small><b>0</b></div>
+      </div>
+    </div>
+    <figcaption class="post-foot"><span>A rule matches on any header, the sender or the subject, then acts. No match, the message stays in the inbox.</span><button class="post-pause" type="button" hidden>Pause</button></figcaption>
   </figure>
   <a class="arrow" href="/rule-examples.html">See rules that work together</a>
   <div class="grid">
     <article><h3>Predictable</h3><p>The same mail gets the same outcome, every time. A model can file a message differently tomorrow, or delete one it misread.</p></article>
     <article><h3>Reviewable</h3><p>A rule is a few lines of TOML. <a href="/docs/cli.html#postvak-rules-test"><code>rules test</code></a> shows what it would do. A message a rule acted on <a href="/docs/gui.html#message-actions-and-search">says which rule did it, and why</a>, and <a href="/docs/cli.html#postvak-log"><code>postvak log</code></a> lists every action.</p></article>
     <article><h3>Safe from the sender</h3><p>Mail is written by strangers. A rule matches patterns, so instructions hidden in a message cannot change what it does.</p></article>
-    <article><h3>Private</h3><p>Your mail is never sent to a model to be sorted. Agents see only <a href="/docs/mcp.html#scopes">what you grant</a>: by default senders and subjects, no bodies.</p></article>
-    <article><h3>Free and fast</h3><p>No tokens per message and no API key. Rules run on every sync, across years of mail, without a round trip to a model.</p></article>
-    <article><h3>AI where it helps</h3><p>An agent over MCP reads your inbox and <a href="/docs/rules.html#proposals">proposes a rule</a>, or a change to a shared list. You approve it once; from then on the rule does the work.</p></article>
+    <article><h3>Private and free</h3><p>Your mail is never sent to a model to be sorted. No tokens per message and no API key.</p></article>
   </div>
 </section>
 
 <section class="compare wrap" id="compare">
-  <h2>Why not Thunderbird filters or Sieve?</h2>
-  <p class="section-lede">Client filters stop when the app closes. Sieve sees a message once, as it arrives. Postvak keeps sorting without you, and acts on mail later: an hour after you read a sign-in code, or once a newsletter is a week old.</p>
+  <div class="split">
+    <div>
+      <h2>Why not Thunderbird filters or Sieve?</h2>
+      <p class="section-lede">Client filters stop when the app closes. Sieve sees a message once, as it arrives. Postvak keeps sorting without you, and acts on mail later: an hour after you read a sign-in code, or once a newsletter is a week old.</p>
+    </div>
+    <div class="window terminal">
+      <div class="window-bar"><span></span><span></span><span></span><b>terminal</b></div>
+<pre tabindex="0" aria-label="Commands for a dry run, background sorting, the log and undo"><code><span class="p">$</span> postvak rules test      <span class="c"># dry run first</span>
+<span class="p">$</span> postvak service install <span class="c"># sort at login</span>
+<span class="p">$</span> postvak log             <span class="c"># what each rule did</span>
+<span class="p">$</span> postvak undo 42         <span class="c"># put one back</span></code></pre>
+    </div>
+  </div>
   <div class="table-scroll" tabindex="0">
     <table aria-label="Postvak compared with other tools">
       <thead>
@@ -154,40 +168,39 @@
       </tbody>
     </table>
   </div>
-  <div class="window terminal">
-    <div class="window-bar"><span></span><span></span><span></span><b>terminal</b></div>
-<pre tabindex="0" aria-label="Commands for a dry run, background sorting, the log and undo"><code><span class="p">$</span> postvak rules test      <span class="c"># dry run first</span>
-<span class="p">$</span> postvak service install <span class="c"># sort at login</span>
-<span class="p">$</span> postvak log             <span class="c"># what each rule did</span>
-<span class="p">$</span> postvak undo 42         <span class="c"># put one back</span></code></pre>
-  </div>
   <a class="arrow" href="/docs/compare.html">The full comparison, AI sorters and where Postvak falls short</a>
 </section>
 
 <section class="agent">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Agents propose, you approve</p>
-      <h2>Let Claude draft the rule. Keep the decision.</h2>
-      <p>Optional: Postvak works fully without any AI. It also ships an MCP server for Claude, Codex, Cursor, Gemini CLI and other agent hosts. An agent can look at your inbox, write a rule and show its dry run, but the rule stays disabled until you approve it in the window or on the command line.</p>
-      <p>It sees only <a href="/docs/mcp.html#scopes">what you grant</a>. By default that is folders, senders and subjects: no message bodies, and no moving or deleting mail. Bodies, acting on mail and approving rules are each a scope you add on purpose, and <code>--account</code> hides your other accounts. No scope lets it send mail: it gets no tool to send, and a rule that <a href="/docs/rules.html#forwarding">forwards mail</a> waits until you approve it yourself.</p>
-      <pre class="inline-cmd"><code><span class="p">$</span> postvak mcp install claude-desktop</code></pre>
-      <a class="arrow" href="/docs/mcp.html">Agents over MCP</a>
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Agents propose, you approve</p>
+        <h2>Let Claude draft the rule. Keep the decision.</h2>
+        <pre class="inline-cmd"><code><span class="p">$</span> postvak mcp install claude-desktop</code></pre>
+        <a class="arrow" href="/docs/mcp.html">Agents over MCP</a>
+      </div>
+      <div>
+        <p>Optional: Postvak works fully without any AI. It also ships an MCP server for Claude, Codex, Cursor, Gemini CLI and other agent hosts. An agent can look at your inbox, <a href="/docs/rules.html#proposals">propose a rule</a> and show its dry run, but the rule stays disabled until you approve it in the window or on the command line.</p>
+        <p>It sees only <a href="/docs/mcp.html#scopes">what you grant</a>. By default that is folders, senders and subjects: no message bodies, and no moving or deleting mail. Bodies, acting on mail and approving rules are each a scope you add on purpose, and <code>--account</code> hides your other accounts. No scope lets it send mail: it gets no tool to send, and a rule that <a href="/docs/rules.html#forwarding">forwards mail</a> waits until you approve it yourself.</p>
+      </div>
     </div>
-    <picture>
-      <source srcset="assets/gui_rules.avif" type="image/avif">
-      <img src="assets/gui_rules.png" alt="The Rules view with a rule proposed by an agent, its dry run on cached mail beside it, waiting for Approve rule or Reject" width="1280" height="800" loading="lazy">
+    <picture class="shot">
+      <source srcset="assets/gui_rules_hits_and_proposal_dark.avif" media="(prefers-color-scheme: dark)" type="image/avif">
+      <source srcset="assets/gui_rules_hits_and_proposal_dark.png" media="(prefers-color-scheme: dark)">
+      <source srcset="assets/gui_rules_hits_and_proposal.avif" type="image/avif">
+      <img src="assets/gui_rules_hits_and_proposal.png" alt="The Rules view with a rule proposed by an agent, its dry run on cached mail beside it, waiting for Approve rule or Reject" width="1280" height="800" loading="lazy">
     </picture>
   </div>
 </section>
 
 <section class="surfaces wrap">
   <h2>One engine, four ways in.</h2>
-  <div class="grid four">
+  <div class="grid">
     <a href="/docs/gui.html"><h3>Mail window</h3><p>A keyboard-driven window for reading and writing mail, and approving rules. No scripts, no remote content until you allow it, and a seal when your provider confirms who sent the mail. <code>postvak gui</code></p></a>
     <a href="/docs/cli.html"><h3>Command line</h3><p>Every feature, with <code>--json</code> for scripts. List, search, move, send, test rules.</p></a>
-    <a href="/docs/mcp.html"><h3>MCP server</h3><p>For Claude, Codex, Cursor and other agents, scoped to what you grant. Senders and subjects by default.</p></a>
-    <a href="/docs/daemon.html"><h3>Background sync</h3><p>Headless at login, on a server or in Docker. Works with any IMAP server.</p></a>
+    <a href="/docs/mcp.html"><h3>MCP server</h3><p>For Claude, Codex, Cursor and other agents.</p></a>
+    <a href="/docs/daemon.html"><h3>Background sync</h3><p>Headless at login, on a server or in Docker.</p></a>
   </div>
 </section>
 
@@ -262,6 +275,90 @@
       status.textContent = "";
     }, 1500);
   });
+
+  // The pigeon sorts the example mail: in behind it, its rule shown, then on to the folder
+  (() => {
+    const stage = document.querySelector(".post-stage"), $ = (s) => stage.querySelector(s);
+    const wires = $(".wires"), loft = $(".loft"), rule = $(".post-rule"), bins = [...stage.querySelectorAll(".post-bin")];
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const MAIL = [
+      { from: "Example Shop", subject: "Autumn deals", tint: "#efdcb4", bin: 0, rule: ['match.header.List-Id = { contains = "shop" }', 'actions = { move = "Newsletters", read = true }'] },
+      { from: "Billing", subject: "Invoice #2041", tint: "#cfe0dd", bin: 1, rule: ['match.subject = { contains = "invoice" }', "actions.archive = true"] },
+      { from: "Bank", subject: "Your sign-in code", tint: "#f5d5cc", bin: 2, wait: true, rule: ['match.subject = { regex = "sign.?in" }', 'match.older_than = "1h"', "actions.delete = true"] },
+      { from: "Linus", subject: "Lunch on Friday?", tint: "#d5d8f7", bin: 3, rule: ["no rule matches"] },
+    ];
+    let paths = [];
+    function layout() {
+      const box = stage.getBoundingClientRect(), stacked = innerWidth <= 960;
+      const at = (el, fx, fy) => { const r = el.getBoundingClientRect(); return [r.left - box.left + r.width * fx, r.top - box.top + r.height * fy]; };
+      const [px, py] = at(loft, 0.5, 0.5);
+      const enter = stacked ? `M-100 ${py - 50}C${px * 0.3} ${py - 70} ${px * 0.6} ${py} ${px} ${py}` : `M-120 ${box.height * 0.8}C${px * 0.35} ${box.height * 0.95} ${px * 0.4} ${py} ${px} ${py}`;
+      paths = [enter, ...bins.map((bin) => {
+        const [x, y] = stacked ? at(bin, 0.5, 0.5) : at(bin, 0, 0.5);
+        if (stacked) { const side = x < px ? 4 : box.width - 4; return `M${px} ${py}C${side} ${py} ${side} ${(py + y) / 2} ${x} ${y}`; }
+        const mid = px + (x - px) * 0.6;
+        return `M${px} ${py}C${mid} ${py} ${mid} ${y} ${x} ${y}`;
+      })];
+      wires.innerHTML = paths.map((d) => `<path d="${d}"/>`).join("") + paths.slice(1).map((d) => `<path class="live" d="${d}" pathLength="1"/>`).join("");
+    }
+    new ResizeObserver(layout).observe(stage);
+
+    // Every wait is an animation, so Pause can hold the whole loop by pausing them
+    const run = (el, frames, duration, options = {}) => el.animate(frames, { duration, fill: "both", easing: "ease-in-out", ...options }).finished;
+    const wait = (ms) => stage.animate([], ms).finished;
+    const bird = $("#bird"), lid = $("#lid"), ring = $(".ring rect");
+    // Size and tilt go in `transform`: the scale and rotate properties apply before offset-path and would bend the flight path
+    function fly(el, path, from, to, ms, options) {
+      el.style.offsetPath = `path("${path}")`;
+      return run(el, [{ offsetDistance: "0%", ...from }, { offsetDistance: "100%", ...to }], ms, options);
+    }
+    function showRule(mail) {
+      rule.replaceChildren(...mail.rule.map((text) => { const line = document.createElement("div"); line.textContent = text; line.className = text.startsWith("actions") ? "act" : text.startsWith("no ") ? "none" : ""; return line; }));
+      [...rule.children].forEach((line, i) => run(line, [{ opacity: 0, translate: "0 8px" }, { opacity: 1, translate: "0" }], 260, { delay: i * 110 }));
+    }
+    function card(mail) {
+      const el = document.createElement("div");
+      el.className = "post-mail";
+      el.innerHTML = `<i style="background:${mail.tint}">${mail.from[0]}</i><span><strong>${mail.from}</strong><em>${mail.subject}</em></span>`;
+      stage.append(el);
+      return el;
+    }
+    async function deliver(mail, el) {
+      const path = paths[mail.bin + 1], live = wires.querySelectorAll(".live")[mail.bin], bin = bins[mail.bin];
+      run(live, [{ opacity: 1, strokeDasharray: "0 1" }, { opacity: 1, strokeDasharray: "1 0", offset: 0.6 }, { opacity: 0, strokeDasharray: "1 0" }], 1300);
+      const sparks = Array.from({ length: 6 }, (_, i) => {
+        const spark = document.createElement("div"); spark.className = "post-spark"; stage.append(spark);
+        fly(spark, path, { opacity: 0.9 - i * 0.12, transform: `scale(${1 - i * 0.13})` }, { opacity: 0, transform: "scale(.2)" }, 900, { delay: 70 + i * 55 }).then(() => spark.remove());
+      });
+      await fly(el, path, { transform: "rotate(-8deg) scale(.45)" }, { transform: "rotate(4deg) scale(.7)" }, 850, { easing: "cubic-bezier(.5,0,.2,1)" });
+      el.remove();
+      const count = bin.querySelector("b"); count.textContent = Number(count.textContent) + 1;
+      run(count, [{ scale: 1.6 }, { scale: 1 }], 420, { easing: "cubic-bezier(.3,1.8,.5,1)", fill: "none" });
+      run(bin, [{ scale: 1.05, borderColor: "#3fd6b0", boxShadow: "0 0 0 5px rgba(63,214,176,.25)" }, { scale: 1, borderColor: "#45457f", boxShadow: "0 0 0 0 rgba(63,214,176,0)" }], 700, { fill: "none" });
+    }
+    async function loop() {
+      for (let i = 0; ; i = (i + 1) % MAIL.length) {
+        const mail = MAIL[i], el = card(mail);
+        await fly(el, paths[0], { transform: "rotate(-6deg) scale(1)" }, { transform: "rotate(0deg) scale(.45)" }, 1100, { easing: "cubic-bezier(.3,0,.5,1)" });
+        showRule(mail);
+        run(bird, [{ transform: "none" }, { transform: "translateY(5px) rotate(7deg)", offset: 0.35 }, { transform: "translateY(-3px) rotate(-3deg)", offset: 0.7 }, { transform: "none" }], 620, { fill: "none" });
+        run(lid, [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }, { transform: "scaleY(0)" }], 200, { delay: 420, fill: "none" });
+        if (mail.wait) { await run(ring, [{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], 1500, { easing: "linear" }); run(ring, [{ opacity: 1 }, { opacity: 0 }], 250, { fill: "none" }).then(() => run(ring, [{ strokeDashoffset: 100 }, { strokeDashoffset: 100 }], 1)); }
+        else await wait(850);
+        deliver(mail, el);
+        await wait(450);
+      }
+    }
+    const button = document.querySelector(".post-pause");
+    let paused = false, visible = true;
+    const apply = () => { for (const a of stage.getAnimations({ subtree: true })) if (a.playState !== "finished") paused || !visible ? a.pause() : a.play(); };
+    button.addEventListener("click", () => { paused = !paused; button.textContent = paused ? "Play" : "Pause"; apply(); });
+    layout();
+    if (reduced) return;
+    button.hidden = false;
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; apply(); }).observe(stage);
+    loop();
+  })();
 </script>
 </body>
 </html>
